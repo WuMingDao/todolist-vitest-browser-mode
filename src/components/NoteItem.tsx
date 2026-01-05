@@ -1,32 +1,32 @@
-import { noteAtom } from '@/atoms/noteAtom';
-import { openModal } from '@/hooks/useModel';
-import { deleteNoteById } from '@/services/apiNote';
-import type { Note } from '@/types/Note';
-import { PencilLineIcon, TrashIcon } from '@phosphor-icons/react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useSetAtom } from 'jotai';
-import { toast } from 'sonner';
+import { noteAtom } from "@/atoms/noteAtom";
+import { openModal } from "@/hooks/useModel";
+import { deleteNoteById } from "@/services/apiNote";
+import type { Note } from "@/types/Note";
+import { PencilLineIcon, TrashIcon } from "@phosphor-icons/react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useSetAtom } from "jotai";
+import { toast } from "sonner";
 
 function NoteItem({ note }: { note: Note }) {
   const queryClient = useQueryClient();
   const setNote = useSetAtom(noteAtom);
 
   const { mutate: deleteNote, isPending: isDeleting } = useMutation({
-    mutationKey: ['deleteNote'],
+    mutationKey: ["deleteNote"],
     mutationFn: deleteNoteById,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['notes'] });
-      toast.success('Note deleted successfully');
+      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      toast.success("Note deleted successfully");
     },
   });
 
   function openEditModal() {
     setNote(note);
-    openModal('my_modal_5');
+    openModal("my_modal_5");
   }
 
   return (
-    <div className="collapse bg-base-100 border border-base-300">
+    <li className="collapse bg-base-100 border border-base-300">
       <input type="radio" name="my-accordion-1" defaultChecked />
       <div className="collapse-title font-semibold lg:text-4xl flex justify-between items-center pr-3">
         {note.title}
@@ -55,7 +55,7 @@ function NoteItem({ note }: { note: Note }) {
       </div>
 
       <div className="collapse-content text-sm lg:text-lg">{note.content}</div>
-    </div>
+    </li>
   );
 }
 

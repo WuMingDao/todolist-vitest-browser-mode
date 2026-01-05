@@ -1,11 +1,11 @@
-import { getNotes } from '@/services/apiNote';
-import type { Note } from '@/types/Note';
-import { useQuery } from '@tanstack/react-query';
+import { getNotes } from "@/services/apiNote";
+import type { Note } from "@/types/Note";
+import { useQuery } from "@tanstack/react-query";
 
-import NoteListSkeleton from './NoteListSkeleton';
-import NoteItem from './NoteItem';
-import ErrorAlert from './ErrorAlert';
-import EditModal from './EditModal';
+import NoteListSkeleton from "./NoteListSkeleton";
+import NoteItem from "./NoteItem";
+import ErrorAlert from "./ErrorAlert";
+import EditModal from "./EditModal";
 
 function NoteList() {
   const {
@@ -15,7 +15,7 @@ function NoteList() {
     isSuccess,
     error,
   } = useQuery({
-    queryKey: ['notes'],
+    queryKey: ["notes"],
     queryFn: getNotes,
   });
 
@@ -29,12 +29,12 @@ function NoteList() {
 
   if (isSuccess) {
     return (
-      <>
+      <main>
         {notes?.map((note: Note) => (
           <NoteItem key={note.id} note={note} />
         ))}
         <EditModal />
-      </>
+      </main>
     );
   }
 }
