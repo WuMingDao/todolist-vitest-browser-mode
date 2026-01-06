@@ -1,14 +1,14 @@
-import { useAtomValue } from 'jotai';
-import { noteAtom } from '@/atoms/noteAtom';
-import { Activity, useEffect, useState } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useAtomValue } from "jotai";
+import { noteAtom } from "@/atoms/noteAtom";
+import { Activity, useEffect, useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   createNote as createNoteApi,
   updateNoteById,
-} from '@/services/apiNote';
-import type { Note } from '@/types/Note';
-import { toast } from 'sonner';
-import { closeModal } from '@/hooks/useModel';
+} from "@/services/apiNote";
+import type { Note } from "@/types/Note";
+import { toast } from "sonner";
+import { closeModal } from "@/hooks/useModel";
 
 function EditModal() {
   const note = useAtomValue(noteAtom);
@@ -26,23 +26,23 @@ function EditModal() {
   }, [note]);
 
   const { mutate: updateNote, isPending: isUpdating } = useMutation({
-    mutationKey: ['updateNote'],
+    mutationKey: ["updateNote"],
     mutationFn: ({ id, note }: { id: number; note: Partial<Note> }) =>
       updateNoteById(id, note),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['notes'] });
-      closeModal('my_modal_5');
-      toast.success('Note updated successfully');
+      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      closeModal("my_modal_5");
+      toast.success("Note updated successfully");
     },
   });
 
   const { mutate: createNote, isPending: isCreating } = useMutation({
-    mutationKey: ['createNote'],
+    mutationKey: ["createNote"],
     mutationFn: createNoteApi,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['notes'] });
-      closeModal('my_modal_5');
-      toast.success('Note created successfully');
+      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      closeModal("my_modal_5");
+      toast.success("Note created successfully");
     },
   });
 
@@ -74,26 +74,34 @@ function EditModal() {
         <div className="card bg-base-100 shrink-0">
           <div className="card-body">
             <fieldset className="fieldset">
-              <label className="label">Title</label>
+              <label htmlFor="title" className="label">
+                Title
+              </label>
               <input
+                id="title"
+                aria-label="title-input"
                 type="text"
                 className="input w-full"
                 placeholder="Enter the note title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
               />
-              <Activity mode={title.length > 35 ? 'visible' : 'hidden'}>
+              <Activity mode={title.length > 35 ? "visible" : "hidden"}>
                 <div className="label text-red-600">Limit 35 Characters</div>
               </Activity>
 
-              <label className="label">Content</label>
+              <label htmlFor="content" className="label">
+                Content
+              </label>
               <textarea
+                id="content"
+                aria-label="content-input"
                 className="textarea w-full"
                 placeholder="Enter the note content"
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
               />
-              <Activity mode={content.length > 100 ? 'visible' : 'hidden'}>
+              <Activity mode={content.length > 100 ? "visible" : "hidden"}>
                 <div className="label text-red-600">Limit 100 Characters</div>
               </Activity>
 
@@ -101,7 +109,7 @@ function EditModal() {
                 {isLoading ? (
                   <span className="loading loading-spinner"></span>
                 ) : (
-                  <>{isUpdate ? 'Update' : 'Add'}</>
+                  <>{isUpdate ? "Update" : "Add"}</>
                 )}
               </button>
             </fieldset>
