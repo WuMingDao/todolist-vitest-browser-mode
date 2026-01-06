@@ -1,18 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 function Navbar() {
   const [isLight, setIsLight] = useState(true);
 
   useEffect(() => {
     if (isLight) {
-      document.documentElement.removeAttribute('data-theme');
+      document.documentElement.removeAttribute("data-theme");
     } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.setAttribute("data-theme", "dark");
     }
   }, [isLight]);
 
   return (
-    <div className="navbar shadow-sm bg-primary text-primary-content">
+    <div
+      role="navigation"
+      className="navbar shadow-sm bg-primary text-primary-content"
+    >
       <div className="navbar-start">
         <a className="btn btn-ghost text-xl lg:text-3xl">Momentum</a>
       </div>
